@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDUPOINT.com</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="logo" data-go="home">EDU<span>POINT</span></div>
+  <small>Online Test Portal</small>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="card hero">
+      <div class="logo big">EDU<span>POINT</span></div>
+      <h1>Welcome to EDUPOINT</h1>
+      <p class="lead">A clear, modern platform for online examinations. Register as a candidate, choose an active test, and see your result and certificate straight away.</p>
+      <div class="btn-row center">
+        <button class="btn primary" data-go="register">Get Started</button>
+        <button class="btn ghost" data-go="admin-login">Administrator Login</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="card feature"><h3>Simple registration</h3><p>Create your profile and receive a unique candidate ID.</p></div>
+      <div class="card feature"><h3>Timed examinations</h3><p>Every test has its own duration and a live countdown.</p></div>
+      <div class="card feature"><h3>Instant results</h3><p>See your score, grade and a full answer review.</p></div>
+      <div class="card feature"><h3>Certificates</h3><p>Candidates who pass can print an A4 landscape certificate.</p></div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section id="view-register" class="view">
+    <div class="card form-card">
+      <button class="link" data-go="home">← Back</button>
+      <h2>Candidate Registration</h2>
+      <form id="regForm" novalidate>
+        <label>Full name<input id="r-name" type="text" autocomplete="name"></label>
+        <label>Age (14–30)<input id="r-age" type="number" min="14" max="30"></label>
+        <label>Educational qualification<input id="r-qual" type="text" placeholder="e.g. Higher Secondary"></label>
+        <label>State<input id="r-state" type="text"></label>
+        <label>District<input id="r-district" type="text"></label>
+        <p id="regError" class="error" role="alert"></p>
+        <button class="btn primary full" type="submit">Register and continue</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view">
+    <div class="card" id="dashInfo"></div>
+    <h3 class="section-title">Available Examinations</h3>
+    <div id="testList" class="grid"></div>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section id="view-instructions" class="view">
+    <div class="card form-card">
+      <div id="instBody"></div>
+      <div class="btn-row">
+        <button class="btn ghost" data-go="dashboard">Back to Dashboard</button>
+        <button id="startBtn" class="btn primary" data-start>Start Examination</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="view-exam" class="view">
+    <div class="card exam-bar">
+      <div>
+        <h3 id="examTitle"></h3>
+        <small id="examCand"></small>
+      </div>
+      <div id="timer" class="timer">--:--</div>
+    </div>
+    <div class="exam-layout">
+      <div class="card">
+        <p class="qhead">Question <b id="qNum">1</b> of <b id="qTotal">0</b></p>
+        <div class="progress"><div id="progressBar"></div></div>
+        <small id="progressText"></small>
+        <p id="qText" class="qtext"></p>
+        <div id="qOptions" class="options"></div>
+        <div class="btn-row between">
+          <button id="prevBtn" class="btn ghost" data-nav="-1">Previous</button>
+          <button id="nextBtn" class="btn ghost" data-nav="1">Next</button>
+          <button class="btn primary" data-submit>Submit Examination</button>
+        </div>
+      </div>
+      <aside class="card">
+        <h4>Question navigator</h4>
+        <div id="navGrid" class="navgrid"></div>
+        <p class="legend"><span class="dot answered"></span>Answered &nbsp; <span class="dot"></span>Unanswered</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="view">
+    <div class="card">
+      <div id="resultStatus"></div>
+      <table id="resultTable" class="kv"></table>
+      <div class="btn-row">
+        <button id="certBtn" class="btn primary" data-cert hidden>View Certificate</button>
+        <button class="btn ghost" data-go="dashboard">Back to Dashboard</button>
+      </div>
+    </div>
+    <h3 class="section-title">Answer Review</h3>
+    <div id="reviewList"></div>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section id="view-certificate" class="view">
+    <div class="btn-row no-print">
+      <button class="btn ghost" data-go="result">Back to Result</button>
+      <button class="btn primary" data-print>Print Certificate / Save as PDF</button>
+    </div>
+    <div id="certBody"></div>
+  </section>
+
+  <!-- ADMIN LOGIN -->
+  <section id="view-admin-login" class="view">
+    <div class="card form-card narrow">
+      <button class="link" data-go="home">← Back</button>
+      <h2>Administrator Login</h2>
+      <form id="pinForm">
+        <label>Enter PIN<input id="pin" type="password" inputmode="numeric"></label>
+        <p id="pinError" class="error" role="alert"></p>
+        <button class="btn primary full" type="submit">Login</button>
+      </form>
+      <p class="hint">The PIN is set in CONFIG in script.js. A client-side PIN is not secure authentication.</p>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="view-admin" class="view">
+    <div class="admin-head">
+      <h2>Administrator Dashboard</h2>
+      <button class="btn ghost small" data-logout>Logout</button>
+    </div>
+    <nav class="tabs">
+      <button data-tab="tests" class="active">Tests</button>
+      <button data-tab="questions">Question Bank</button>
+      <button data-tab="backup">Backup</button>
+    </nav>
+
+    <div data-panel="tests">
+      <div class="card">
+        <h3>Create or edit an examination</h3>
+        <form id="testForm" class="grid2">
+          <input type="hidden" id="t-id">
+          <label>Title<input id="t-title" type="text"></label>
+          <label>Subject<input id="t-subject" type="text"></label>
+          <label class="full-col">Description<textarea id="t-desc" rows="2"></textarea></label>
+          <label>Duration (minutes)<input id="t-dur" type="number" min="1" max="300" value="10"></label>
+          <label>Passing percentage<input id="t-pass" type="number" min="0" max="100" value="50"></label>
+          <p id="testError" class="error full-col" role="alert"></p>
+          <div class="btn-row full-col">
+            <button class="btn primary" type="submit">Save examination</button>
+            <button id="testReset" class="btn ghost" type="button">Clear</button>
+          </div>
+        </form>
+      </div>
+      <div id="testTable" class="card table-wrap"></div>
+    </div>
+
+    <div data-panel="questions" hidden>
+      <div class="card">
+        <label>Examination<select id="qTest"></select></label>
+      </div>
+      <div class="card">
+        <h3>Add or edit a question</h3>
+        <form id="qForm">
+          <input type="hidden" id="q-id">
+          <label>Question<textarea id="q-text" rows="2"></textarea></label>
+          <div class="grid2">
+            <label>Option A<input id="q-o0" type="text"></label>
+            <label>Option B<input id="q-o1" type="text"></label>
+            <label>Option C<input id="q-o2" type="text"></label>
+            <label>Option D<input id="q-o3" type="text"></label>
+          </div>
+          <label>Correct answer
+            <select id="q-correct">
+              <option value="0">A</option><option value="1">B</option>
+              <option value="2">C</option><option value="3">D</option>
+            </select>
+          </label>
+          <label>Explanation (optional)<textarea id="q-exp" rows="2"></textarea></label>
+          <p id="qError" class="error" role="alert"></p>
+          <div class="btn-row">
+            <button class="btn primary" type="submit">Save question</button>
+            <button id="qReset" class="btn ghost" type="button">Clear</button>
+          </div>
+        </form>
+      </div>
+      <div id="qList"></div>
+    </div>
+
+    <div data-panel="backup" hidden>
+      <div class="card">
+        <h3>Export</h3>
+        <p>Download all examinations and their questions as a JSON file.</p>
+        <button class="btn primary" data-export>Export JSON</button>
+      </div>
+      <div class="card">
+        <h3>Import</h3>
+        <p>The file is validated first. Importing replaces existing data, after you confirm.</p>
+        <input id="importFile" type="file" accept=".json,application/json">
+      </div>
+      <div class="card">
+        <h3>Reset to permanent exams</h3>
+        <p>Delete every examination created in this browser. The permanent examinations in tests.js are kept.</p>
+        <button class="btn ghost" data-restore>Reset to permanent exams</button>
+      </div>
+      <p id="backupMsg" class="msg" role="status"></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="tests.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
