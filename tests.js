@@ -14,57 +14,174 @@ window.PREDEFINED_TESTS = [
 
 
 
-  {
-    id: "t-gk",
-    title: "General Knowledge Basics",
-    subject: "General Knowledge",
-    description: "General knowledge examination.",
-    duration: 10,
-    passPct: 60,
-    active: true,
-    questions: [
-      {
-        id: "gk-q1",
-        text: "What is the capital of France?",
-        options: ["Berlin", "Madrid", "Paris", "Rome"],
-        correct: 2,
-        explanation: "Paris is the capital of France."
-      },
-      {
-        id: "gk-q2",
-        text: "How many continents are there on Earth?",
-        options: ["5", "6", "7", "8"],
-        correct: 2,
-        explanation: "There are seven commonly recognised continents."
-      },
-      {
-        id: "gk-q3",
-        text: "Which planet is known as the Red Planet?",
-        options: ["Venus", "Mars", "Jupiter", "Saturn"],
-        correct: 1,
-        explanation: "Mars is known as the Red Planet."
-      },
-      {
-        id: "gk-q4",
-        text: "What is the largest ocean?",
-        options: ["Atlantic", "Indian", "Arctic", "Pacific"],
-        correct: 3,
-        explanation: "The Pacific is the largest ocean."
-      },
-      {
-        id: "gk-q5",
-        text: "Who wrote Romeo and Juliet?",
-        options: [
-          "Charles Dickens",
-          "William Shakespeare",
-          "Jane Austen",
-          "Mark Twain"
-        ],
-        correct: 1,
-        explanation: "William Shakespeare wrote Romeo and Juliet."
-      }
-    ]
-  },
+
+{
+  id: "current geopolitics",
+  title: "CURRENT GEOPOLITICS QUIZ",
+  subject: "Polity",
+  description: "20 MCQs on current global affairs, international relations and geopolitics.",
+  duration: 8,
+  passPct: 60,
+  active: true,
+  questions: [
+    {
+      id: "cg-q1",
+      text: "Where was the 2026 G20 Leaders' Summit held?",
+      options: ["New Delhi, India", "Miami, United States", "Tokyo, Japan", "Brasilia, Brazil"],
+      correct: 1,
+      explanation: "The 2026 G20 Leaders' Summit was held in Miami, United States, on 14–15 December."
+    },
+    {
+      id: "cg-q2",
+      text: "What was the name of the declaration adopted at the 2026 G20 Summit?",
+      options: ["Delhi Declaration", "Johannesburg Declaration", "Doral Declaration", "Rome Declaration"],
+      correct: 2,
+      explanation: "The declaration adopted at the 2026 Miami G20 Summit was called the Doral Declaration."
+    },
+    {
+      id: "cg-q3",
+      text: "Which country held the G20 presidency in 2026?",
+      options: ["India", "United States", "South Africa", "Brazil"],
+      correct: 1,
+      explanation: "The United States held the G20 presidency in 2026."
+    },
+    {
+      id: "cg-q4",
+      text: "Which two countries concluded negotiations on a Comprehensive Economic Partnership Agreement in December 2026?",
+      options: ["India and Japan", "India and Canada", "India and Australia", "India and France"],
+      correct: 1,
+      explanation: "India and Canada announced the conclusion of negotiations on a Comprehensive Economic Partnership Agreement in December 2026."
+    },
+    {
+      id: "cg-q5",
+      text: "Which important maritime passage was identified as a major external challenge for India amid the West Asia conflict in December 2026?",
+      options: ["Strait of Malacca", "Strait of Gibraltar", "Strait of Hormuz", "Bering Strait"],
+      correct: 2,
+      explanation: "Disruption around the Strait of Hormuz was identified as a major challenge for India's energy and trade security."
+    },
+    {
+      id: "cg-q6",
+      text: "Which principle continues to guide India's foreign policy amid global geopolitical tensions?",
+      options: ["Isolationism", "Strategic autonomy", "Colonial expansion", "Military neutrality in all matters"],
+      correct: 1,
+      explanation: "India's foreign policy continues to emphasize strategic autonomy and multi-alignment."
+    },
+    {
+      id: "cg-q7",
+      text: "Which two countries called for an independent UN investigation into the deaths of peacekeepers in southern Syria in December 2026?",
+      options: ["India and Nepal", "Syria and Nepal", "Russia and China", "France and Germany"],
+      correct: 1,
+      explanation: "Syria and Nepal called for an independent UN investigation into the incident involving UN peacekeepers."
+    },
+    {
+      id: "cg-q8",
+      text: "The UN Disengagement Observer Force (UNDOF) operates mainly in which region?",
+      options: ["Golan Heights", "Kashmir Valley", "Sinai Peninsula", "Crimean Peninsula"],
+      correct: 0,
+      explanation: "UNDOF monitors the ceasefire arrangements between Israel and Syria in the Golan Heights area."
+    },
+    {
+      id: "cg-q9",
+      text: "Where is the headquarters of the United Nations located?",
+      options: ["Geneva", "Paris", "New York", "London"],
+      correct: 2,
+      explanation: "The headquarters of the United Nations is located in New York City."
+    },
+    {
+      id: "cg-q10",
+      text: "How many permanent members are there in the UN Security Council?",
+      options: ["3", "5", "7", "10"],
+      correct: 1,
+      explanation: "The UN Security Council has five permanent members: China, France, Russia, the United Kingdom and the United States."
+    },
+    {
+      id: "cg-q11",
+      text: "Which of the following is NOT a permanent member of the UN Security Council?",
+      options: ["China", "France", "Germany", "Russia"],
+      correct: 2,
+      explanation: "Germany is not a permanent member of the UN Security Council."
+    },
+    {
+      id: "cg-q12",
+      text: "Where is the headquarters of NATO located?",
+      options: ["Brussels", "Berlin", "Washington, D.C.", "Geneva"],
+      correct: 0,
+      explanation: "NATO's headquarters is located in Brussels, Belgium."
+    },
+    {
+      id: "cg-q13",
+      text: "Which article of the NATO treaty deals with collective defence?",
+      options: ["Article 2", "Article 3", "Article 5", "Article 10"],
+      correct: 2,
+      explanation: "Article 5 establishes the principle of collective defence among NATO members."
+    },
+    {
+      id: "cg-q14",
+      text: "Which four countries are members of the QUAD grouping?",
+      options: [
+        "India, China, Japan and Russia",
+        "India, United States, Japan and Australia",
+        "India, France, Germany and Australia",
+        "United States, United Kingdom, Canada and Japan"
+      ],
+      correct: 1,
+      explanation: "The QUAD consists of India, the United States, Japan and Australia."
+    },
+    {
+      id: "cg-q15",
+      text: "AUKUS is a security partnership among which countries?",
+      options: [
+        "Australia, United Kingdom and United States",
+        "Australia, India and Japan",
+        "United States, Canada and France",
+        "United Kingdom, France and Germany"
+      ],
+      correct: 0,
+      explanation: "AUKUS is a trilateral security partnership between Australia, the United Kingdom and the United States."
+    },
+    {
+      id: "cg-q16",
+      text: "Which organization was established to promote regional cooperation among Southeast Asian countries?",
+      options: ["SAARC", "ASEAN", "NATO", "OPEC"],
+      correct: 1,
+      explanation: "ASEAN, the Association of Southeast Asian Nations, promotes regional cooperation in Southeast Asia."
+    },
+    {
+      id: "cg-q17",
+      text: "Where is the headquarters of the International Court of Justice located?",
+      options: ["New York", "The Hague", "Vienna", "Rome"],
+      correct: 1,
+      explanation: "The International Court of Justice is based at the Peace Palace in The Hague, Netherlands."
+    },
+    {
+      id: "cg-q18",
+      text: "Which organization is primarily concerned with regulating international trade rules?",
+      options: ["WHO", "WTO", "UNESCO", "UNICEF"],
+      correct: 1,
+      explanation: "The World Trade Organization (WTO) deals with the rules of international trade."
+    },
+    {
+      id: "cg-q19",
+      text: "Which two seas are connected by the Suez Canal?",
+      options: [
+        "Black Sea and Caspian Sea",
+        "Mediterranean Sea and Red Sea",
+        "Arabian Sea and Red Sea",
+        "Baltic Sea and North Sea"
+      ],
+      correct: 1,
+      explanation: "The Suez Canal connects the Mediterranean Sea with the Red Sea."
+    },
+    {
+      id: "cg-q20",
+      text: "Which international organization was originally formed by Brazil, Russia, India, China and South Africa?",
+      options: ["G7", "BRICS", "ASEAN", "NATO"],
+      correct: 1,
+      explanation: "BRICS originally consisted of Brazil, Russia, India, China and South Africa."
+    }
+  ]
+},
+
 
 
 
@@ -331,6 +448,241 @@ window.PREDEFINED_TESTS = [
 
 
 
+{
+  id: "environment-ecology",
+  title: "ENVIRONMENT AND ECOLOGY QUIZ",
+  subject: "Environment and Ecology",
+  description: "25 multiple-choice questions on environment, ecology, biodiversity and conservation.",
+  duration: 15,
+  passPct: 60,
+  active: true,
+  questions: [
+    {
+      id: "ee-q1",
+      text: "Which gas is primarily responsible for global warming?",
+      options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"],
+      correct: 1,
+      explanation: "Carbon dioxide is a major greenhouse gas contributing to global warming."
+    },
+    {
+      id: "ee-q2",
+      text: "Which layer of the atmosphere protects Earth from harmful ultraviolet radiation?",
+      options: ["Troposphere", "Mesosphere", "Ozone layer", "Thermosphere"],
+      correct: 2,
+      explanation: "The ozone layer absorbs most of the Sun's harmful ultraviolet radiation."
+    },
+    {
+      id: "ee-q3",
+      text: "The Chipko Movement was primarily associated with the protection of:",
+      options: ["Rivers", "Forests", "Wildlife", "Marine life"],
+      correct: 1,
+      explanation: "The Chipko Movement was a forest conservation movement in which people embraced trees to prevent them from being cut."
+    },
+    {
+      id: "ee-q4",
+      text: "Which international agreement aims to protect the ozone layer?",
+      options: ["Kyoto Protocol", "Montreal Protocol", "Paris Agreement", "Ramsar Convention"],
+      correct: 1,
+      explanation: "The Montreal Protocol, adopted in 1987, aims to phase out ozone-depleting substances."
+    },
+    {
+      id: "ee-q5",
+      text: "What is the main objective of the Ramsar Convention?",
+      options: [
+        "Protection of deserts",
+        "Conservation of wetlands",
+        "Protection of endangered forests",
+        "Control of air pollution"
+      ],
+      correct: 1,
+      explanation: "The Ramsar Convention promotes the conservation and wise use of wetlands."
+    },
+    {
+      id: "ee-q6",
+      text: "Which organization publishes the Red List of Threatened Species?",
+      options: ["UNESCO", "UNEP", "IUCN", "WHO"],
+      correct: 2,
+      explanation: "The International Union for Conservation of Nature (IUCN) publishes the Red List."
+    },
+    {
+      id: "ee-q7",
+      text: "Which of the following is a renewable source of energy?",
+      options: ["Coal", "Petroleum", "Natural gas", "Solar energy"],
+      correct: 3,
+      explanation: "Solar energy is renewable because it comes from the Sun and is naturally replenished."
+    },
+    {
+      id: "ee-q8",
+      text: "Which gas is released during photosynthesis?",
+      options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Methane"],
+      correct: 1,
+      explanation: "Plants release oxygen during photosynthesis."
+    },
+    {
+      id: "ee-q9",
+      text: "Which of the following is known as the largest terrestrial ecosystem?",
+      options: ["Forest", "Grassland", "Desert", "Taiga"],
+      correct: 0,
+      explanation: "Forests are the largest terrestrial ecosystem type among the options."
+    },
+    {
+      id: "ee-q10",
+      text: "What is biodiversity?",
+      options: [
+        "Variety of life forms",
+        "Only the number of forests",
+        "Only the number of animals",
+        "Amount of rainfall in an area"
+      ],
+      correct: 0,
+      explanation: "Biodiversity refers to the variety of life, including diversity within species, between species and of ecosystems."
+    },
+    {
+      id: "ee-q11",
+      text: "Which Indian state is famous for the Silent Valley National Park?",
+      options: ["Assam", "Kerala", "Rajasthan", "Gujarat"],
+      correct: 1,
+      explanation: "Silent Valley National Park is located in Kerala."
+    },
+    {
+      id: "ee-q12",
+      text: "Kaziranga National Park is especially famous for which animal?",
+      options: ["Asiatic lion", "One-horned rhinoceros", "Snow leopard", "Red panda"],
+      correct: 1,
+      explanation: "Kaziranga National Park in Assam is renowned for its population of Indian one-horned rhinoceroses."
+    },
+    {
+      id: "ee-q13",
+      text: "Which of the following is an example of an endangered species in India?",
+      options: ["House crow", "Bengal tiger", "Rock pigeon", "Common rat"],
+      correct: 1,
+      explanation: "The Bengal tiger is classified as Endangered on the IUCN Red List."
+    },
+    {
+      id: "ee-q14",
+      text: "What is the main cause of eutrophication in water bodies?",
+      options: [
+        "Excess nutrients entering water",
+        "Lack of sunlight",
+        "Decrease in water temperature",
+        "Reduction in dissolved minerals"
+      ],
+      correct: 0,
+      explanation: "Excess nitrogen and phosphorus can cause excessive algal growth and oxygen depletion in water bodies."
+    },
+    {
+      id: "ee-q15",
+      text: "Which of the following is a greenhouse gas?",
+      options: ["Oxygen", "Nitrogen", "Methane", "Argon"],
+      correct: 2,
+      explanation: "Methane is a powerful greenhouse gas that contributes to climate change."
+    },
+    {
+      id: "ee-q16",
+      text: "The Paris Agreement is primarily related to:",
+      options: [
+        "International trade",
+        "Climate change",
+        "Marine pollution",
+        "Wildlife trafficking"
+      ],
+      correct: 1,
+      explanation: "The Paris Agreement aims to strengthen the global response to climate change."
+    },
+    {
+      id: "ee-q17",
+      text: "Which of the following is the correct order of a food chain?",
+      options: [
+        "Grass → Grasshopper → Frog → Snake",
+        "Snake → Grass → Frog → Grasshopper",
+        "Frog → Grass → Snake → Grasshopper",
+        "Grasshopper → Grass → Frog → Snake"
+      ],
+      correct: 0,
+      explanation: "Energy flows from producers to primary consumers and then to higher-level consumers."
+    },
+    {
+      id: "ee-q18",
+      text: "Which part of a plant absorbs water and minerals from the soil?",
+      options: ["Leaves", "Flowers", "Roots", "Stem"],
+      correct: 2,
+      explanation: "Roots absorb water and mineral nutrients from the soil."
+    },
+    {
+      id: "ee-q19",
+      text: "Which of the following is a major source of water pollution?",
+      options: [
+        "Rainwater harvesting",
+        "Untreated industrial waste",
+        "Afforestation",
+        "Solar energy production"
+      ],
+      correct: 1,
+      explanation: "Discharging untreated industrial waste into water bodies can cause serious water pollution."
+    },
+    {
+      id: "ee-q20",
+      text: "What is the full form of CITES?",
+      options: [
+        "Convention on International Trade in Endangered Species of Wild Fauna and Flora",
+        "Council for International Trade and Environmental Safety",
+        "Convention for Indian Terrestrial Ecosystem Studies",
+        "Council of International Tiger and Elephant Species"
+      ],
+      correct: 0,
+      explanation: "CITES regulates international trade in specimens of wild animals and plants to ensure their survival is not threatened."
+    },
+    {
+      id: "ee-q21",
+      text: "Which of the following is known as the Red Planet?",
+      options: ["Venus", "Mars", "Jupiter", "Saturn"],
+      correct: 1,
+      explanation: "Mars is called the Red Planet because of iron oxide on its surface."
+    },
+    {
+      id: "ee-q22",
+      text: "Which Indian environmental law was enacted in 1986?",
+      options: [
+        "Wildlife Protection Act",
+        "Forest Conservation Act",
+        "Environment (Protection) Act",
+        "Air (Prevention and Control of Pollution) Act"
+      ],
+      correct: 2,
+      explanation: "The Environment (Protection) Act was enacted in India in 1986."
+    },
+    {
+      id: "ee-q23",
+      text: "Which of the following is a biodiversity hotspot in India?",
+      options: ["Thar Desert", "Western Ghats", "Deccan Plateau", "Indo-Gangetic Plain"],
+      correct: 1,
+      explanation: "The Western Ghats are part of a globally recognized biodiversity hotspot."
+    },
+    {
+      id: "ee-q24",
+      text: "What is the primary purpose of afforestation?",
+      options: [
+        "Increasing industrial production",
+        "Planting trees in areas that were not recently forested",
+        "Expanding mining activities",
+        "Increasing urban construction"
+      ],
+      correct: 1,
+      explanation: "Afforestation is the establishment of forest on land that has not recently been forested."
+    },
+    {
+      id: "ee-q25",
+      text: "Which day is celebrated as World Environment Day?",
+      options: ["22 April", "5 June", "16 September", "21 March"],
+      correct: 1,
+      explanation: "World Environment Day is observed every year on 5 June."
+    }
+  ]
+},
+
+
+
+ 
 {
   id: "t-COI",
   title: "CONSTITUTION OF INDIA Quiz",
@@ -653,6 +1005,59 @@ window.PREDEFINED_TESTS = [
 
 
 
+   {
+    id: "t-gk",
+    title: "General Knowledge Basics",
+    subject: "General Knowledge",
+    description: "General knowledge examination.",
+    duration: 10,
+    passPct: 60,
+    active: true,
+    questions: [
+      {
+        id: "gk-q1",
+        text: "What is the capital of France?",
+        options: ["Berlin", "Madrid", "Paris", "Rome"],
+        correct: 2,
+        explanation: "Paris is the capital of France."
+      },
+      {
+        id: "gk-q2",
+        text: "How many continents are there on Earth?",
+        options: ["5", "6", "7", "8"],
+        correct: 2,
+        explanation: "There are seven commonly recognised continents."
+      },
+      {
+        id: "gk-q3",
+        text: "Which planet is known as the Red Planet?",
+        options: ["Venus", "Mars", "Jupiter", "Saturn"],
+        correct: 1,
+        explanation: "Mars is known as the Red Planet."
+      },
+      {
+        id: "gk-q4",
+        text: "What is the largest ocean?",
+        options: ["Atlantic", "Indian", "Arctic", "Pacific"],
+        correct: 3,
+        explanation: "The Pacific is the largest ocean."
+      },
+      {
+        id: "gk-q5",
+        text: "Who wrote Romeo and Juliet?",
+        options: [
+          "Charles Dickens",
+          "William Shakespeare",
+          "Jane Austen",
+          "Mark Twain"
+        ],
+        correct: 1,
+        explanation: "William Shakespeare wrote Romeo and Juliet."
+      }
+    ]
+  },
+
+
 
   {
     id: "t-mathematics",
@@ -661,7 +1066,7 @@ window.PREDEFINED_TESTS = [
     description: "Basic mathematics examination.",
     duration: 10,
     passPct: 60,
-    active: false,
+    active: true,
     questions: [
       {
         id: "math-q1",
