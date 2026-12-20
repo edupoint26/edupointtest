@@ -661,7 +661,7 @@ window.PREDEFINED_TESTS = [
     description: "Basic mathematics examination.",
     duration: 10,
     passPct: 60,
-    active: true,
+    active: false,
     questions: [
       {
         id: "math-q1",
