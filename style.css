@@ -218,3 +218,47 @@ th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; 
     height: 190mm; box-sizing: border-box;
   }
 }
+
+
+/* Learning paths and School Education navigation */
+.muted { color: var(--muted); }
+.eyebrow { color: var(--blue); font-size: 0.76rem; font-weight: 800; letter-spacing: 1.4px; margin: 0 0 6px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; flex-wrap: wrap; }
+.language-control { min-width: 150px; font-size: 0.85rem; font-weight: 700; }
+.path-grid, .learning-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.path-grid { margin: 18px 0 26px; }
+.path-card { display: flex; flex-direction: column; align-items: flex-start; margin: 0; }
+.path-card p { color: var(--muted); flex: 1; }
+.path-icon { font-size: 2.2rem; margin-bottom: 8px; }
+.path-card h3 { margin: 10px 0 4px; }
+.school-path { border-top: 5px solid #3BAE85; }
+.exam-path { border-top: 5px solid #3B82AE; }
+.general-path { border-top: 5px solid #D19A36; }
+.learning-grid { margin-top: 22px; }
+.learning-tile { min-height: 150px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: #fff; color: var(--navy); box-shadow: var(--shadow); cursor: pointer; text-align: left; font: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.learning-tile:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: 0 12px 26px rgba(16, 42, 86, .12); }
+.learning-tile:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.learning-tile strong { font-size: 1.05rem; }
+.learning-tile > span:last-child { color: var(--muted); font-size: .88rem; }
+.tile-symbol { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; background: var(--sky); color: var(--blue); font-size: 1.45rem; font-weight: 800; }
+.class-tile { align-items: center; text-align: center; min-height: 145px; }
+.class-tile .tile-symbol { width: 58px; height: 58px; font-size: 1.8rem; border-radius: 50%; }
+.resource-tile { min-height: 170px; }
+.content-card { min-height: 360px; }
+.empty-content { max-width: 620px; margin: 42px auto 24px; padding: 34px 24px; text-align: center; border: 1px dashed #9AAAC4; border-radius: 16px; background: #F8FAFD; }
+.empty-content h3 { margin-top: 10px; }
+.empty-content p { color: var(--muted); }
+.empty-icon { font-size: 2.5rem; }
+#view-dashboard #testList { scroll-margin-top: 90px; }
+
+@media (max-width: 600px) {
+  .path-grid, .learning-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .path-card { padding: 16px; }
+  .learning-tile { min-height: 138px; padding: 14px; }
+  .resource-tile { min-height: 155px; }
+  .section-heading { align-items: stretch; }
+  .language-control { width: 100%; }
+}
+@media (max-width: 380px) {
+  .path-grid, .learning-grid { grid-template-columns: 1fr; }
+}
