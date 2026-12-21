@@ -54,8 +54,90 @@
   <!-- DASHBOARD -->
   <section id="view-dashboard" class="view">
     <div class="card" id="dashInfo"></div>
-    <h3 class="section-title">Available Examinations</h3>
+    <h3 id="competitiveHeading" class="section-title">Competitive Examinations</h3>
     <div id="testList" class="grid"></div>
+  </section>
+
+  <!-- SCHOOL EDUCATION -->
+  <section id="view-school" class="view">
+    <div class="card">
+      <button class="link" data-go="dashboard">← Back to Dashboard</button>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SEBA / ASSAM STATE BOARD</p>
+          <h2>School Education</h2>
+          <p class="muted">Choose your class to explore learning materials.</p>
+        </div>
+        <label class="language-control">Language
+          <select id="schoolLanguage" aria-label="School education language">
+            <option value="en">English</option>
+            <option value="as">অসমীয়া</option>
+          </select>
+        </label>
+      </div>
+      <div id="schoolClassGrid" class="learning-grid class-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCHOOL SUBJECTS -->
+  <section id="view-school-subjects" class="view">
+    <div class="card">
+      <button class="link" data-school-back="school">← Back to Classes</button>
+      <p class="eyebrow">SCHOOL EDUCATION</p>
+      <h2 id="schoolSubjectsTitle">Select a subject</h2>
+      <p class="muted">Choose a subject to open its learning resources.</p>
+      <div id="schoolSubjectGrid" class="learning-grid subject-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCHOOL SUBJECT CONTENT MENU -->
+  <section id="view-school-subject" class="view">
+    <div class="card">
+      <button class="link" data-school-back="school-subjects">← Back to Subjects</button>
+      <p class="eyebrow" id="schoolSubjectCrumb">SCHOOL EDUCATION</p>
+      <h2 id="schoolSubjectTitle">Subject</h2>
+      <p class="muted">Select the type of material you want to study.</p>
+      <div id="schoolResourceGrid" class="learning-grid resource-grid"></div>
+    </div>
+  </section>
+
+  <!-- SCHOOL CONTENT PLACEHOLDER -->
+  <section id="view-school-content" class="view">
+    <div class="card content-card">
+      <button class="link" data-school-back="school-subject">← Back to Subject</button>
+      <p class="eyebrow" id="schoolContentCrumb">SCHOOL EDUCATION</p>
+      <h2 id="schoolContentTitle">Study materials</h2>
+      <div class="empty-content">
+        <span class="empty-icon">📚</span>
+        <h3>Content will be added here</h3>
+        <p>This page is ready for your notes and learning materials. You can add the content later without changing the website navigation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERAL KNOWLEDGE -->
+  <section id="view-general" class="view">
+    <div class="card">
+      <button class="link" data-go="dashboard">← Back to Dashboard</button>
+      <p class="eyebrow">EXPLORE AND DISCOVER</p>
+      <h2>General Knowledge &amp; Learning</h2>
+      <p class="muted">A place for curious minds and lifelong learners.</p>
+      <div id="generalCategoryGrid" class="learning-grid subject-grid"></div>
+    </div>
+  </section>
+
+  <!-- GENERAL CATEGORY CONTENT -->
+  <section id="view-general-content" class="view">
+    <div class="card content-card">
+      <button class="link" data-go="general">← Back to General Learning</button>
+      <p class="eyebrow">GENERAL KNOWLEDGE &amp; LEARNING</p>
+      <h2 id="generalContentTitle">Explore</h2>
+      <div class="empty-content">
+        <span class="empty-icon">🌍</span>
+        <h3>Content will be added here</h3>
+        <p>This section is ready for articles, explanations, facts and quizzes. Learning materials can be added later.</p>
+      </div>
+    </div>
   </section>
 
   <!-- INSTRUCTIONS -->
