@@ -1,4 +1,3 @@
-
 /* EDUPOINT – Online Test Portal */
 
 const CONFIG = {
@@ -26,6 +25,36 @@ let lastResult = null;
 let adminOk = false;
 let adminTab = "tests";
 let qTestId = null;
+let selectedSchoolClass = null;
+let selectedSchoolSubject = null;
+let selectedSchoolResource = null;
+let selectedGeneralCategory = null;
+let schoolLanguage = "en";
+
+const SCHOOL_CLASSES = [5, 6, 7, 8, 9, 10];
+const SCHOOL_SUBJECTS = [
+  { id: "assamese", en: "Assamese", as: "অসমীয়া", icon: "অ" },
+  { id: "english", en: "English", as: "ইংৰাজী", icon: "A" },
+  { id: "mathematics", en: "Mathematics", as: "গণিত", icon: "∑" },
+  { id: "science", en: "General Science", as: "সাধাৰণ বিজ্ঞান", icon: "⚗" },
+  { id: "social-science", en: "Social Science", as: "সমাজ বিজ্ঞান", icon: "🌏" },
+  { id: "additional-language", en: "Additional Language", as: "অতিৰিক্ত ভাষা", icon: "文" }
+];
+const SCHOOL_RESOURCES = [
+  { id: "notes", en: "Study Notes", as: "অধ্যয়নৰ টোকা", descEn: "Chapter-wise notes and explanations", descAs: "অধ্যায়ভিত্তিক টোকা আৰু ব্যাখ্যা", icon: "📖" },
+  { id: "solutions", en: "Textbook Solutions", as: "পাঠ্যপুথিৰ সমাধান", descEn: "Textbook exercise solutions", descAs: "পাঠ্যপুথিৰ অনুশীলনীৰ সমাধান", icon: "📝" },
+  { id: "qa", en: "Questions & Answers", as: "প্ৰশ্নোত্তৰ", descEn: "Short and long-answer questions", descAs: "চমু আৰু দীঘল প্ৰশ্নোত্তৰ", icon: "❔" },
+  { id: "exercises", en: "Exercises", as: "অনুশীলনী", descEn: "Additional practice exercises", descAs: "অতিৰিক্ত অনুশীলন", icon: "✍️" },
+  { id: "tests", en: "Chapter-wise Tests", as: "অধ্যায়ভিত্তিক পৰীক্ষা", descEn: "Check your understanding", descAs: "নিজৰ বুজাবুজি পৰীক্ষা কৰক", icon: "✓" }
+];
+const GENERAL_CATEGORIES = [
+  { id: "science", en: "Science & Technology", as: "বিজ্ঞান আৰু প্ৰযুক্তি", icon: "🔬" },
+  { id: "history", en: "History", as: "ইতিহাস", icon: "🏛️" },
+  { id: "geography", en: "Geography", as: "ভূগোল", icon: "🌍" },
+  { id: "environment", en: "Nature & Environment", as: "প্ৰকৃতি আৰু পৰিৱেশ", icon: "🌿" },
+  { id: "everyday", en: "Everyday Knowledge", as: "দৈনন্দিন জ্ঞান", icon: "💡" },
+  { id: "brain", en: "Puzzles & Logical Thinking", as: "সাঁথৰ আৰু যুক্তি চিন্তা", icon: "🧩" }
+];
 
 const $ = id => document.getElementById(id);
 
@@ -95,6 +124,9 @@ function show(view) {
 
 function go(view) {
   if (view === "dashboard") return renderDashboard();
+  if (view === "competitive") return renderCompetitiveExams();
+  if (view === "school") return renderSchoolClasses();
+  if (view === "general") return renderGeneralCategories();
 
   if (view === "result")
     return lastResult ? show("result") : show("home");
@@ -111,6 +143,11 @@ document.addEventListener("click", e => {
   const d = el.dataset;
 
   if (d.go !== undefined) go(d.go);
+  else if (d.schoolClass !== undefined) openSchoolClass(Number(d.schoolClass));
+  else if (d.schoolSubject !== undefined) openSchoolSubject(d.schoolSubject);
+  else if (d.schoolResource !== undefined) openSchoolResource(d.schoolResource);
+  else if (d.schoolBack !== undefined) show(d.schoolBack);
+  else if (d.generalCategory !== undefined) openGeneralCategory(d.generalCategory);
   else if (d.instr !== undefined) showInstructions(d.instr);
   else if (d.start !== undefined) startExam(d.id);
   else if (d.opt !== undefined) answer(Number(d.opt));
@@ -128,6 +165,11 @@ document.addEventListener("click", e => {
   else if (d.qact) questionAction(d.qact, d.id);
   else if (d.export !== undefined) exportData();
   else if (d.restore !== undefined) restoreStarter();
+});
+
+$("schoolLanguage").addEventListener("change", e => {
+  schoolLanguage = e.target.value;
+  renderSchoolClasses();
 });
 
 window.addEventListener("beforeunload", e => {
@@ -202,24 +244,94 @@ function renderDashboard() {
     </div>
   `;
 
+  // Examination listings are shown only inside the Competitive Examinations page.
+  // Remove the old test list placeholders from the dashboard if they exist.
+  $("competitiveHeading")?.remove();
+  $("testList")?.remove();
+
+  const pathCards = `
+    <div class="path-section">
+    <h3 class="section-title">Choose your learning section</h3>
+    <div class="path-grid">
+      <article class="card path-card school-path">
+        <div class="path-icon">🎓</div>
+        <span class="pill">Classes 5–10</span>
+        <h3>School Education</h3>
+        <p>SEBA / Assam State Board study materials, notes and learning resources.</p>
+        <button class="btn primary full" data-go="school">Explore School Education</button>
+      </article>
+      <article class="card path-card exam-path">
+        <div class="path-icon">🏆</div>
+        <span class="pill">Job preparation</span>
+        <h3>Competitive Examinations</h3>
+        <p>Prepare with mock tests and practice examinations.</p>
+        <button class="btn primary full" data-go="competitive">View Examinations</button>
+      </article>
+      <article class="card path-card general-path">
+        <div class="path-icon">🌍</div>
+        <span class="pill">For curious minds</span>
+        <h3>General Knowledge &amp; Learning</h3>
+        <p>Explore science, history, geography, nature and more.</p>
+        <button class="btn primary full" data-go="general">Explore General Learning</button>
+      </article>
+    </div>
+    </div>
+  `;
+  document.querySelector("#view-dashboard .path-section")?.remove();
+  $("dashInfo").insertAdjacentHTML("afterend", pathCards);
+
+  show("dashboard");
+}
+
+/* ---------- Competitive Examinations ---------- */
+
+function ensureCompetitiveView() {
+  let view = $("view-competitive");
+
+  if (!view) {
+    view = document.createElement("section");
+    view.id = "view-competitive";
+    view.className = "view";
+    view.innerHTML = `
+      <div class="card">
+        <button class="link" data-go="dashboard">← Back to Dashboard</button>
+        <p class="eyebrow">JOB PREPARATION</p>
+        <h2>Competitive Examinations</h2>
+        <p class="muted">Choose an examination to view its instructions and begin.</p>
+        <div id="competitiveTestList" class="grid"></div>
+      </div>
+    `;
+    document.querySelector("main").appendChild(view);
+  }
+
+  return view;
+}
+
+function renderCompetitiveExams() {
+  if (!candidate) return show("register");
+
+  db = loadDb();
+  ensureCompetitiveView();
+
   const active = db.tests.filter(t =>
-    t.active && t.questions.length
+    t.active && Array.isArray(t.questions) && t.questions.length > 0
   );
 
-  $("testList").innerHTML = active.length
+  const list = $("competitiveTestList");
+
+  list.innerHTML = active.length
     ? active.map(t => `
       <article class="card test">
         <span class="pill">${esc(t.subject)}</span>
         <h3>${esc(t.title)}</h3>
-        <p>${esc(t.description)}</p>
+        <p>${esc(t.description || "")}</p>
         <ul class="meta">
           <li>${t.questions.length} questions</li>
           <li>${t.duration} min</li>
           <li>Pass: ${t.passPct}%</li>
         </ul>
         <div class="btn-row">
-          <button class="btn primary"
-            data-instr="${esc(t.id)}">
+          <button class="btn primary" data-instr="${esc(t.id)}">
             View Instructions
           </button>
         </div>
@@ -227,12 +339,98 @@ function renderDashboard() {
     `).join("")
     : `
       <div class="card empty">
-        No examinations are available right now.
-        Please check back later.
+        No examinations are available right now. Please check back later.
       </div>
     `;
 
-  show("dashboard");
+  show("competitive");
+}
+
+/* ---------- School Education navigation ---------- */
+function renderSchoolClasses() {
+  $("schoolLanguage").value = schoolLanguage;
+  const isAs = schoolLanguage === "as";
+  $("schoolClassGrid").innerHTML = SCHOOL_CLASSES.map(n => `
+    <button class="learning-tile class-tile" data-school-class="${n}">
+      <span class="tile-symbol">${n}</span>
+      <strong>${isAs ? `শ্ৰেণী ${n}` : `Class ${n}`}</strong>
+      <span>${isAs ? "অধ্যয়নৰ সামগ্ৰী" : "Learning materials"}</span>
+    </button>
+  `).join("");
+  show("school");
+}
+
+function openSchoolClass(classNo) {
+  selectedSchoolClass = classNo;
+  const isAs = schoolLanguage === "as";
+  $("schoolSubjectsTitle").textContent = isAs ? `শ্ৰেণী ${classNo} – বিষয়সমূহ` : `Class ${classNo} – Subjects`;
+  $("schoolSubjectGrid").innerHTML = SCHOOL_SUBJECTS.map(subject => `
+    <button class="learning-tile subject-tile" data-school-subject="${subject.id}">
+      <span class="tile-symbol">${subject.icon}</span>
+      <strong>${isAs ? subject.as : subject.en}</strong>
+      <span>${isAs ? "বিষয়ৰ সামগ্ৰী চাওক" : "Open subject resources"}</span>
+    </button>
+  `).join("");
+  show("school-subjects");
+}
+
+function openSchoolSubject(subjectId) {
+  selectedSchoolSubject = SCHOOL_SUBJECTS.find(s => s.id === subjectId);
+  if (!selectedSchoolSubject) return;
+  const isAs = schoolLanguage === "as";
+  $("schoolSubjectCrumb").textContent = isAs ? `শ্ৰেণী ${selectedSchoolClass}` : `CLASS ${selectedSchoolClass}`;
+  $("schoolSubjectTitle").textContent = isAs ? selectedSchoolSubject.as : selectedSchoolSubject.en;
+  $("schoolResourceGrid").innerHTML = SCHOOL_RESOURCES.map(resource => `
+    <button class="learning-tile resource-tile" data-school-resource="${resource.id}">
+      <span class="tile-symbol">${resource.icon}</span>
+      <strong>${isAs ? resource.as : resource.en}</strong>
+      <span>${isAs ? resource.descAs : resource.descEn}</span>
+    </button>
+  `).join("");
+  show("school-subject");
+}
+
+function openSchoolResource(resourceId) {
+  selectedSchoolResource = SCHOOL_RESOURCES.find(r => r.id === resourceId);
+  if (!selectedSchoolResource || !selectedSchoolSubject) return;
+  const isAs = schoolLanguage === "as";
+  const resourceName = isAs ? selectedSchoolResource.as : selectedSchoolResource.en;
+  const subjectName = isAs ? selectedSchoolSubject.as : selectedSchoolSubject.en;
+  $("schoolContentCrumb").textContent = isAs
+    ? `শ্ৰেণী ${selectedSchoolClass} • ${subjectName}`
+    : `CLASS ${selectedSchoolClass} • ${subjectName}`;
+  $("schoolContentTitle").textContent = resourceName;
+  const empty = document.querySelector("#view-school-content .empty-content");
+  empty.querySelector("h3").textContent = isAs ? "শিক্ষণ সামগ্ৰী পিছত যোগ কৰা হ’ব" : "Content will be added here";
+  empty.querySelector("p").textContent = isAs
+    ? "এই পৃষ্ঠাত পিছত আপোনাৰ টোকা আৰু শিক্ষণ সামগ্ৰী যোগ কৰিব পাৰিব।"
+    : "This page is ready for your notes and learning materials. You can add the content later without changing the website navigation.";
+  show("school-content");
+}
+
+function renderGeneralCategories() {
+  const isAs = false;
+  $("generalCategoryGrid").innerHTML = GENERAL_CATEGORIES.map(category => `
+    <button class="learning-tile subject-tile" data-general-category="${category.id}">
+      <span class="tile-symbol">${category.icon}</span>
+      <strong>${isAs ? category.as : category.en}</strong>
+      <span>${isAs ? "বিষয়টো অন্বেষণ কৰক" : "Explore this topic"}</span>
+    </button>
+  `).join("");
+  show("general");
+}
+
+function openGeneralCategory(categoryId) {
+  selectedGeneralCategory = GENERAL_CATEGORIES.find(c => c.id === categoryId);
+  if (!selectedGeneralCategory) return;
+  const isAs = false;
+  $("generalContentTitle").textContent = isAs ? selectedGeneralCategory.as : selectedGeneralCategory.en;
+  const empty = document.querySelector("#view-general-content .empty-content");
+  empty.querySelector("h3").textContent = isAs ? "সামগ্ৰী পিছত যোগ কৰা হ’ব" : "Content will be added here";
+  empty.querySelector("p").textContent = isAs
+    ? "এই শাখাত পিছত প্ৰবন্ধ, ব্যাখ্যা, তথ্য আৰু কুইজ যোগ কৰিব পাৰিব।"
+    : "This section is ready for articles, explanations, facts and quizzes. Learning materials can be added later.";
+  show("general-content");
 }
 
 /* ---------- Instructions ---------- */
@@ -241,7 +439,7 @@ function showInstructions(id) {
   const t = db.tests.find(x => x.id === id);
 
   if (!t || !t.active || !t.questions.length)
-    return renderDashboard();
+    return renderCompetitiveExams();
 
   $("instBody").innerHTML = `
     <h2>${esc(t.title)}</h2>
@@ -282,7 +480,7 @@ function startExam(id) {
   const t = db.tests.find(x => x.id === id);
 
   if (!t || !t.active || !t.questions.length || !candidate)
-    return renderDashboard();
+    return renderCompetitiveExams();
 
   clearInterval(exam && exam.timer);
 
@@ -469,7 +667,7 @@ function renderResult() {
     ["Submitted", r.date.toLocaleString()]
   ];
 
-  $("resultStatus").innerHTML = `
+    $("resultStatus").innerHTML = `
     <div class="status ${r.pass ? "pass" : "fail"}">
       ${r.pass ? "PASS" : "FAIL"}
     </div>
